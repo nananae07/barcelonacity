@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>FunfzehnSmart Search</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+.logo {
+    font-size: 50px;
+    margin-top: 50px;
+}
+h2 {
+    margin-top: 10px;
+}
+.search-box {
+    margin-top: 30px;
+}
+.search-box input {
+    width: 350px;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+}
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #1e3c72;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+button:hover {
+    background: #f0f0f0;
+}
+.result-box {
+    margin-top: 30px;
+    width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+}
+.result-box p {
+    margin: 5px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="logo">⭐ FunfzehnSmart</div>
+<h2>Search Informasi Kota Barcelona</h2>
+
+<form method="POST" class="search-box">
+    <input type="text" name="keyword" placeholder="contoh: populasi" value="{{ keyword }}" required>
+    <button type="submit">Cari</button>
+</form>
+
+{% if bfs_data or dfs_data %}
+<div class="result-box">
+    <h3>Hasil BFS:</h3>
+    <p><strong>Informasi:</strong> {{ bfs_data[0] }}</p>
+    <p><strong>Urutan node diperiksa:</strong> {{ bfs_data[1]|join(', ') }}</p>
+    <p><strong>Jumlah node diperiksa:</strong> {{ bfs_data[3] }}</p>
+    <p><strong>Waktu pencarian:</strong> {{ "%.6f"|format(bfs_data[2]) }} detik</p>
+
+    <hr>
+
+    <h3>Hasil DFS:</h3>
+    <p><strong>Informasi:</strong> {{ dfs_data[0] }}</p>
+    <p><strong>Urutan node diperiksa:</strong> {{ dfs_data[1]|join(', ') }}</p>
+    <p><strong>Jumlah node diperiksa:</strong> {{ dfs_data[3] }}</p>
+    <p><strong>Waktu pencarian:</strong> {{ "%.6f"|format(dfs_data[2]) }} detik</p>
+</div>
+{% endif %}
+
+</body>
+</html>
